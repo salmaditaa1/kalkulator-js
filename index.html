@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Modern</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      width: 350px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #667eea;
+      outline: none;
+      box-shadow: 0 0 5px rgba(102,126,234,0.5);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f0f0f0;
+      text-align: center;
+      font-weight: bold;
+      color: #333;
+      min-height: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>✨ Kalkulator</h2>
+
+  <input type="number" id="angka1" placeholder="Masukkan angka pertama"> <!-- input angka pertama -->
+
+  <select id="operator"> <!-- pilihan operator -->
+    <option value="+">➕ Tambah</option>
+    <option value="-">➖ Kurang</option>
+    <option value="*">✖️ Kali</option>
+    <option value="/">➗ Bagi</option>
+  </select>
+
+  <input type="number" id="angka2" placeholder="Masukkan angka kedua"> <!-- input angka kedua -->
+
+  <button onclick="hitung()">Hitung 🚀</button> <!-- tombol hitung -->
+
+  <div class="result" id="hasil">Hasil akan muncul di sini</div> <!-- tempat hasil -->
+</div>
+
+<script>
+function hitung() {
+  let a = parseFloat(document.getElementById("angka1").value); // ambil angka1
+  let b = parseFloat(document.getElementById("angka2").value); // ambil angka2
+  let op = document.getElementById("operator").value; // ambil operator
+  let hasil; // variabel hasil
+
+  if (isNaN(a) || isNaN(b)) {
+    document.getElementById("hasil").innerText = "⚠️ Input tidak valid"; // validasi input
+    return;
+  }
+
+  if (op === "+") {
+    hasil = a + b; // penjumlahan
+  } else if (op === "-") {
+    hasil = a - b; // pengurangan
+  } else if (op === "*") {
+    hasil = a * b; // perkalian
+  } else if (op === "/") {
+    if (b === 0) {
+      document.getElementById("hasil").innerText = "❌ Tidak bisa dibagi 0"; // error pembagian
+      return;
+    }
+    hasil = a / b; // pembagian
+  }
+
+  document.getElementById("hasil").innerText = "Hasil: " + hasil; // tampilkan hasil
+}
+</script>
+
+</body>
+</html>
